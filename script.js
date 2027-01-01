@@ -1,6 +1,6 @@
 // readthedocs-like small enhancements: active sidebar link and search filter.
 
-const sideLinks = Array.from(document.querySelectorAll('.wy-menu-vertical a[href^="#"]'));
+const sideLinks = Array.from(document.querySelectorAll('.wy-menu-vertical a[href^="#"], .wy-menu-vertical a[href="index.html"]'));
 const targets = sideLinks
   .map((link) => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);

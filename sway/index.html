@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sway · rstl</title>
+  <meta name="description" content="rstl.sway is an ultra lean sway desktop for arch, artix, fedora, and void linux.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav class="wy-nav-side" aria-label="documentation navigation">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../" class="brand">rstl</a>
+          <div role="search">
+            <form class="wy-form" id="search-form">
+              <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
+            </form>
+          </div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation">
+          <p class="caption">projects</p>
+          <ul>
+            <li><a href="../sway/">sway</a></li>
+            <li><a href="../pk/">pk</a></li>
+            <li><a href="../repo/">repo</a></li>
+            <li><a href="../pick/">pick</a></li>
+            <li><a href="../linuz/">linuz</a></li>
+          </ul>
+          <p class="caption">getting started</p>
+          <ul>
+            <li><a href="../">rstl</a></li>
+            <li><a href="#install">sway / installation</a></li>
+            <li><a href="#editions">editions</a></li>
+            <li><a href="#stack">the stack</a></li>
+          </ul>
+          <p class="caption">reference</p>
+          <ul>
+            <li><a href="#benchmarks">benchmarks &amp; footprint</a></li>
+            <li><a href="#config">configuration</a></li>
+            <li><a href="#keys">keybindings</a></li>
+            <li><a href="#iso">ISO builds</a></li>
+          </ul>
+          <p class="caption">project</p>
+          <ul>
+            <li><a href="#projects">related projects</a></li>
+            <li><a href="#credits">credits</a></li>
+            <li><a href="https://github.com/arozoid/rstl.sway">GitHub</a></li>
+            <li><a href="https://github.com/arozoid/rstl.sway/releases/latest">latest release</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="mobile navigation">
+        <a href="#top">rstl.sway</a>
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../">rstl</a></li>
+              <li>&raquo;</li>
+              <li><a href="index.html">sway</a></li>
+              <li>&raquo;</li>
+              <li class="active">rstl.sway</li>
+              <li class="wy-breadcrumbs-aside">
+                <a href="https://github.com/arozoid/rstl.sway/blob/main/README.md">edit on GitHub</a>
+              </li>
+            </ul>
+            <hr/>
+          </div>
+
+          <div role="main" class="document">
+            <section id="top">
+              <h1>rstl.sway</h1>
+              <p>an ultra lean and minimalistic sway desktop for void, fedora, arch, and artix linux. designed to make the most of your screen space while keeping essential desktop features and resource usage low, especially on laptops.</p>
+              <dl class="simple">
+                <dt><a href="#install">sway / installation</a></dt><dd>clone the dotfiles and run the installer</dd>
+                <dt><a href="https://github.com/arozoid/rstl.sway/releases/latest">weekly ISOs</a></dt><dd>90 weekly prebuilt frugal ISOs</dd>
+                <dt><a href="#benchmarks">benchmarks &amp; footprint</a></dt><dd>package counts, image sizes, and render latency</dd>
+              </dl>
+            </section>
+
+            <section id="install">
+              <h2>installation</h2>
+              <p>clone the dotfiles and run the installer. it detects your distribution, applies the edition you choose, links configs, and records the result in <code class="docutils literal">.rstl-edition</code>.</p>
+              <pre><code>git clone https://github.com/arozoid/rstl.sway.git ~/.config/rstl.sway/
+cd ~/.config/rstl.sway/
+./bin/install</code></pre>
+              <p>for an unattended run, pass flags:</p>
+              <pre><code>./bin/install --yes --program vim --no-firefox</code></pre>
+
+              <h3>flags</h3>
+              <table class="docutils">
+                <thead><tr><th>flag</th><th>description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>-y</code>, <code>--yes</code></td><td>skip prompts</td></tr>
+                  <tr><td><code>--program vim|mouse</code></td><td>editor and file manager style</td></tr>
+                  <tr><td><code>--firefox</code> / <code>--no-firefox</code></td><td>include or skip firefox</td></tr>
+                  <tr><td><code>--no-cleanup</code></td><td>skip package cleanup</td></tr>
+                  <tr><td><code>--root</code></td><td>install into <code>/root</code></td></tr>
+                  <tr><td><code>--runit</code> / <code>--systemd</code></td><td>select init system</td></tr>
+                  <tr><td><code>--help</code></td><td>show all options</td></tr>
+                </tbody>
+              </table>
+
+              <h3>root and updating</h3>
+              <p>for root installs, pass <code>--root</code> to the installer itself:</p>
+              <pre><code>sudo bin/install --root --yes
+sudo bin/minstall --root --yes
+sudo bin/binstall --root --yes</code></pre>
+              <p>update packages and dotfiles with <code>rstl-tune update</code>. <code>rstl</code> remains as a compatibility alias. if you prefer doing everything by hand, see <a href="https://github.com/arozoid/rstl.sway/blob/main/MANUAL_INSTALL.md">MANUAL_INSTALL.md</a>.</p>
+            </section>
+
+            <section id="editions">
+              <h2>editions</h2>
+              <p>all editions share the same dotfiles and can be switched between at any time. package lists are plain text in <code>packages-install*.txt</code>.</p>
+              <table class="docutils">
+                <thead><tr><th>edition</th><th>installer</th><th>packages</th><th>description</th></tr></thead>
+                <tbody>
+                  <tr><td>full</td><td><code>bin/install</code></td><td>58–64</td><td>complete desktop with editor and extras</td></tr>
+                  <tr><td>minimal</td><td><code>bin/minstall</code></td><td>58–62</td><td>desktop without editor and extras</td></tr>
+                  <tr><td>base</td><td><code>bin/binstall</code></td><td>40–41</td><td>no editor, lock screen, idle manager, or clipboard daemon</td></tr>
+                </tbody>
+              </table>
+              <p>the distribution is detected from the package manager (<code>arch</code>, <code>artix</code>, <code>fedora</code>, <code>void</code>). void and artix default to runit, while <code>--systemd</code> overrides that.</p>
+            </section>
+
+            <section id="stack">
+              <h2>the stack</h2>
+              <p>every piece is a standard tool that does one job:</p>
+              <ul class="simple">
+                <li><strong>window manager:</strong> sway</li>
+                <li><strong>status bar:</strong> yambar</li>
+                <li><strong>launcher &amp; app picker:</strong> rofi, <a href="https://github.com/arozoid/rstl-pick">rstl-pick</a></li>
+                <li><strong>terminal &amp; shell:</strong> foot, zsh</li>
+                <li><strong>editors:</strong> Neovim, micro</li>
+                <li><strong>file managers:</strong> superfile, rovr, lf</li>
+                <li><strong>notifications:</strong> mako</li>
+                <li><strong>login &amp; lock:</strong> greetd / tuigreet, swaylock, swayidle</li>
+                <li><strong>audio:</strong> PipeWire, wireplumber, Wiremix</li>
+                <li><strong>networking:</strong> NetworkManager, rstl-wifi, rstl-bt</li>
+                <li><strong>clipboard:</strong> wl-clipboard, clipse</li>
+                <li><strong>screenshots:</strong> grim, slurp</li>
+                <li><strong>utilities:</strong> eva (calculator), latuicon (emoji picker)</li>
+                <li><strong>extras:</strong> multimedia codecs, polkit authentication, secret service, XDG portal integration</li>
+              </ul>
+              <p>some packages come from <a href="https://github.com/arozoid/rstl.repo">rstl.repo</a>.</p>
+            </section>
+
+            <section id="benchmarks">
+              <h2>benchmarks and footprint</h2>
+
+              <h3>installed size</h3>
+              <p>the full desktop adds approximately 800 MiB over a bare Arch installation, bringing the total installed rootfs to around 1 GiB. on an already set up system, it typically adds 200–400 MiB. the full edition has 58–64 packages, while base has 40–41. all squashfs layers use zstd level 19. host-side <abbr title="Executable and Linkable Format">ELF</abbr> stripping, <code>NoExtract</code> for locales/man/info/doc, and build-only package pruning help keep the compressed rootfs small.</p>
+              <table class="docutils">
+                <thead><tr><th>measurement</th><th>uncompressed</th><th>compressed</th></tr></thead>
+                <tbody>
+                  <tr><td>base bootstrap + -Syu (Artix base, runit)</td><td>~662 MiB</td><td>n/a</td></tr>
+                  <tr><td>desktop package group (full edition)</td><td>~490 MiB</td><td>n/a</td></tr>
+                  <tr><td>rootfs (install-vim-firefox, v1)</td><td>~1.4–1.5 GiB</td><td>635 MiB (<code>07rootfs.sfs</code>)</td></tr>
+                  <tr><td>rootfs (install-vim, v1)</td><td>~1.1 GiB</td><td>441 MiB (<code>07rootfs.sfs</code>)</td></tr>
+                  <tr><td>resulting ISO (install-vim-firefox, cachyos v1)</td><td>~3.2 GiB extracted</td><td>969 MiB</td></tr>
+                </tbody>
+              </table>
+              <p>compression is roughly 2.3× on a complete Firefox rootfs. most of the savings come from Firefox's large binary and resource files, ELF stripping, and stripped docs and locales. an ISO adds <code>00modules.sfs</code>, <code>01firmware.sfs</code>, <code>initrd.gz</code>, <code>vmlinuz</code>, and grub on top of <code>07rootfs.sfs</code>.</p>
+
+              <h3>idle memory</h3>
+              <p>measured at idle on 8 GiB of RAM with sway running, the desktop uses roughly <strong>6–8% of RAM including page cache</strong> (~480–640 MiB) and <strong>about 200 MiB excluding cache</strong>. <em>both figures are RSS</em>, so real usage could be even lower.</p>
+              <p><abbr title="Resident Set Size">RSS</abbr> (resident set size) counts every physical page mapped by a process, including shared libraries and cached files used by multiple processes. <abbr title="Proportional Set Size">PSS</abbr> (proportional set size) divides shared pages by the number of processes mapping them, so it reflects the <em>actual</em> memory attributed to a group of processes without double-counting shared libraries. summing RSS across sway, foot, yambar, and their shared <code>libc</code>/<code>mesa</code>/<code>pipewire</code> libraries overcounts memory. PSS would be smaller, making the true idle footprint of the desktop even less than 200 MiB non-cache.</p>
+
+              <h3>ISO size by kernel (release 20261230-1)</h3>
+              <p>all three kernels share the same <code>07rootfs.sfs</code> and <code>01firmware.sfs</code>, so ISO size differences come almost entirely from the kernel's module tree (<code>00modules.sfs</code>) and initrd:</p>
+              <table class="docutils">
+                <thead><tr><th>kernel</th><th>vmlinuz</th><th>00modules.sfs</th><th>initrd.gz</th><th>01firmware.sfs</th><th>install-vim v1 ISO</th></tr></thead>
+                <tbody>
+                  <tr><td>cachyos</td><td>17 MiB</td><td>~120 MiB (7.3.9-1-cachyos)</td><td>35 MiB</td><td>110 MiB</td><td>776 MiB</td></tr>
+                  <tr><td>rstl</td><td>13 MiB</td><td>32 MiB (7.4.0 rstl.linuz)</td><td>3.6 MiB</td><td>~110 MiB (repacked)</td><td>764 MiB</td></tr>
+                  <tr><td>vdpup</td><td>11 MiB</td><td>72 MiB (6.1.52 huge kernel)</td><td>0.7 MiB</td><td>110 MiB</td><td>656 MiB</td></tr>
+                </tbody>
+              </table>
+              <p>the module savings alone don't explain the ISO order. the firmware layer does. <strong>cachyos</strong> ships a stock <code>01firmware.sfs</code> of 110 MiB, a large loadable module tree (~120 MiB), and a 35 MiB initrd with the loop module baked in. <strong>rstl</strong> uses a slim custom kernel from <a href="https://github.com/arozoid/rstl.linuz">rstl.linuz</a> with only 32 MiB of <code>00modules.sfs</code> and a 3.6 MiB initrd. its modules are built into the kernel, so no <code>loop.ko</code> is needed. this saves ~90 MiB on modules and ~31 MiB on the initrd compared with cachyos. however, it repacks its own <code>rstl-firmware.sfs</code> at <strong>254 MiB</strong>, using the full firmware tree from the release archive. that's ~144 MiB more than the stock 110 MiB firmware layer, which more than cancels the savings and leaves rstl ~12 MiB smaller overall. <strong>vdpup</strong> is ~120 MiB smaller than cachyos because its FirstRib huge kernel 6.1.52 bundles most drivers directly into the kernel. it needs only 72 MiB of modules and a 700 KiB initrd while reusing the stock 110 MiB firmware layer.</p>
+
+              <h3>ISO size by config and CPU tier</h3>
+              <p>release 20261230-1 compressed ISO sizes, MiB (v1 tier; v2 is within 1 MiB and v3 is ~7 MiB larger):</p>
+              <table class="docutils">
+                <thead><tr><th>config</th><th>cachyos</th><th>rstl</th><th>vdpup</th></tr></thead>
+                <tbody>
+                  <tr><td>binstall-standard</td><td>705</td><td>693</td><td>585</td></tr>
+                  <tr><td>binstall-firefox</td><td>904</td><td>891</td><td>783</td></tr>
+                  <tr><td>minstall-vim</td><td>731</td><td>719</td><td>611</td></tr>
+                  <tr><td>minstall-mouse</td><td>744</td><td>732</td><td>624</td></tr>
+                  <tr><td>install-vim</td><td>776</td><td>764</td><td>656</td></tr>
+                  <tr><td>install-mouse</td><td>784</td><td>772</td><td>664</td></tr>
+                  <tr><td>install-vim-firefox</td><td>969</td><td>957</td><td>849</td></tr>
+                  <tr><td>install-mouse-firefox</td><td>978</td><td>965</td><td>857</td></tr>
+                </tbody>
+              </table>
+              <p>Firefox adds ~190–200 MiB compressed, while the full <code>install</code> flavor adds ~45–50 MiB over <code>minstall</code>. <code>binstall</code> is the smallest desktop, with no editor, lock screen, idle manager, or clipboard daemon. three CPU tiers (<code>v1</code>, <code>v2</code>, <code>v3</code>) select ALHP and CachyOS optimized repositories. <code>v4</code> (AVX-512) is excluded from CI because it signals SIGILL on hosts without AVX-512. all 90 ISOs in 20261230-1 are complete, including <code>v2</code>.</p>
+
+              <h3>render latency</h3>
+              <p><code>ratl --schema</code> loads the 238 KiB API reference (2,002 labels, 35 boxes, 59 tables, 198 buttons) after viewport clipping, <code>Cow</code> fast paths, per-scroll-ID buffers, and element-height memoization. the release schema test takes ~0.07 s, steady-state frames take ~1–2 ms, and interactive PTY latency has dropped from 35–59 ms to ~2–3 ms per frame. wheel scrolling is animated at no more than 2 terminal rows per frame (~60 fps), with root <code>scroll-speed</code> set to 0.7 by default.</p>
+            </section>
+
+            <section id="config">
+              <h2>configuration</h2>
+              <p>sway configuration lives in <code>sway/</code>, split into numbered files. add your own <code>*.conf</code> in <code>config.d/</code> to override defaults.</p>
+              <table class="docutils">
+                <tbody>
+                  <tr><td><code>config</code></td><td>main configuration and window rules</td></tr>
+                  <tr><td><code>config.d/05-default-apps.conf</code></td><td>terminal and launcher defaults</td></tr>
+                  <tr><td><code>config.d/10-appearance.conf</code></td><td>appearance and window borders</td></tr>
+                  <tr><td><code>config.d/20-cursor.conf</code></td><td>cursor theme</td></tr>
+                  <tr><td><code>config.d/25-displays.conf</code></td><td>display configuration</td></tr>
+                  <tr><td><code>config.d/30-input.conf</code></td><td>keyboard and pointer settings</td></tr>
+                  <tr><td><code>config.d/40-autostart.conf</code></td><td>startup applications</td></tr>
+                  <tr><td><code>config.d/50-keybindings.conf</code></td><td>sway shortcuts</td></tr>
+                </tbody>
+              </table>
+              <p><code>rstl-tune</code> is the settings manager, built on <a href="https://github.com/arozoid/ratl">ratl</a>. its tools include <code>rstl-display</code>, <code>rstl-input</code>, <code>rstl-keys</code>, <code>rstl-power</code>, and <code>rstl-wallpaper</code>. it is still a work in progress. on startup and display hotplugs, <code>scripts/align-refresh.sh</code> locks active outputs to one refresh rate. put a Hz value in <code>local/refresh</code> to force a specific rate.</p>
+            </section>
+
+            <section id="keys">
+              <h2>keybindings</h2>
+              <p><code>win</code> is the sway modifier. function keys <code>F1–F12</code> control brightness, volume, and other hardware features.</p>
+              <table class="docutils">
+                <tbody>
+                  <tr><td><code>win+d</code></td><td>application launcher</td></tr>
+                  <tr><td><code>win+enter</code></td><td>terminal</td></tr>
+                  <tr><td><code>win+shift+s</code></td><td>screenshot</td></tr>
+                  <tr><td><code>win+backspace</code></td><td>power menu</td></tr>
+                  <tr><td><code>win+o</code></td><td>app picker</td></tr>
+                  <tr><td><code>win+f</code></td><td>fullscreen</td></tr>
+                  <tr><td><code>win+e</code></td><td>split windows</td></tr>
+                  <tr><td><code>win+w</code></td><td>tabbed layout</td></tr>
+                  <tr><td><code>win+space</code></td><td>floating window</td></tr>
+                  <tr><td><code>win+shift+q</code></td><td>close window</td></tr>
+                  <tr><td><code>win+hjkl</code> / arrows</td><td>switch windows</td></tr>
+                  <tr><td><code>win+shift+hjkl</code> / arrows</td><td>move windows</td></tr>
+                  <tr><td><code>win+1-9</code></td><td>switch workspace on this display</td></tr>
+                  <tr><td><code>win+shift+1-9</code></td><td>move window to this display's workspace</td></tr>
+                  <tr><td><code>win+ctrl+left/right</code></td><td>previous / next workspace</td></tr>
+                  <tr><td><code>win+tab</code></td><td>switch to next display (cursor follows)</td></tr>
+                  <tr><td><code>win+shift+tab</code></td><td>move window to next display</td></tr>
+                  <tr><td><code>win+r</code></td><td>resize mode</td></tr>
+                  <tr><td><code>win+lmb</code> / <code>win+rmb</code></td><td>move / resize window</td></tr>
+                  <tr><td><code>win+shift+c</code></td><td>reload sway configuration</td></tr>
+                  <tr><td><code>win+shift+o</code></td><td>toggle all displays</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="iso">
+              <h2>ISO builds</h2>
+              <p>ISOs are built every Sunday at 02:30 UTC by GitHub Actions. <code>mkrootfs-*.sh</code> builds a rootfs, <code>mkfrugal-rstl.sh</code> stages the flavor, and <code>mkfrugal-iso.sh</code> wraps it into a bootable ISO. three kernels (<code>CachyOS</code>, <code>vdpup</code>, <code>rstl</code>) × three CPU tiers (<code>v1</code>, <code>v2</code>, <code>v3</code>) × desktop configs produce 90 ISOs per release. <code>v4</code> (AVX-512) is excluded from CI because it signals SIGILL on hosts without AVX-512. build it locally with <code>mkfrugal-rstl.sh</code>.</p>
+              <p><a href="https://github.com/arozoid/rstl.sway/releases/latest">latest release</a> · <a href="https://github.com/arozoid/rstl.sway/blob/main/.github/workflows/build-iso.yml">build workflow</a></p>
+            </section>
+
+            <section id="projects">
+              <h2>related projects</h2>
+              <dl class="simple">
+                <dt><a href="https://github.com/arozoid/ratl">ratl</a></dt><dd>declarative terminal dialogs powered by ratatui.</dd>
+                <dt><a href="https://github.com/arozoid/rstl-pick">rstl-pick</a></dt><dd>application picker for the desktop.</dd>
+                <dt><a href="https://github.com/arozoid/rstl.repo">rstl.repo</a></dt><dd>packages for arch, Fedora, and Void.</dd>
+                <dt><a href="https://github.com/arozoid/rstl.linuz">rstl.linuz</a></dt><dd>custom kernel config and build for the ISOs.</dd>
+              </dl>
+            </section>
+
+            <section id="credits">
+              <h2>credits</h2>
+              <p><a href="https://github.com/melatonia/meloworld-dotfiles">melatonia/meloworld-dotfiles</a> for the startup sound and default wallpaper. <a href="https://gitlab.com/firstrib/firstrib">firstrib</a> for the initrd and frugal installation scripts. <a href="https://cachyos.org">CachyOS</a> for the kernel and <code>linux-cachyos-bore</code> base used by rstl.linuz.</p>
+            </section>
+          </div>
+
+          <footer>
+            <hr/>
+            <div role="contentinfo">
+              <p>rstl.sway · authored by arozoid</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>

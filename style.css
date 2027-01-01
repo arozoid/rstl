@@ -44,6 +44,13 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline
   z-index: 200;
 }
 .wy-side-scroll { width: 240px; height: 100%; overflow-x: hidden; overflow-y: auto; }
+/* rstl front page uses the same green as rstl.sway */
+body[data-page="home"] .wy-side-nav-search {
+  background: #4a7a36;
+}
+body[data-page="home"] .wy-nav-top {
+  background: #4a7a36;
+}
 .wy-side-nav-search {
   background: var(--accent);
   color: #fcfcfc;
@@ -172,3 +179,17 @@ footer hr { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0 12p
   .wy-nav-content { padding: 1.1em 1.2em; }
   .wy-breadcrumbs-aside { display: none; }
 }
+
+/* subtle per-project greens, with sway matching the base rstl.sway accent */
+.proj.g-sway  { color: #4a7a36; background: #eef3e9; }
+.proj.g-pk    { color: #43753b; background: #edf3eb; }
+.proj.g-repo  { color: #3e7040; background: #ecf2ec; }
+.proj.g-pick  { color: #396b44; background: #ebf2ed; }
+.proj.g-linuz { color: #356649; background: #eaf2ee; }
+.proj {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.proj:hover { text-decoration: none; filter: brightness(0.92); }

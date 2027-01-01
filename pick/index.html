@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pick · rstl</title>
+  <meta name="description" content="rstl-pick, a compact fuzzy-search picker for terminal apps">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav class="wy-nav-side" aria-label="documentation navigation">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../" class="brand">rstl</a>
+          <div role="search">
+            <form class="wy-form" id="search-form">
+              <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
+            </form>
+          </div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation">
+          <p class="caption">projects</p>
+          <ul>
+            <li><a href="../sway/">sway</a></li>
+            <li><a href="../pk/">pk</a></li>
+            <li><a href="../repo/">repo</a></li>
+            <li><a href="../pick/">pick</a></li>
+            <li><a href="../linuz/">linuz</a></li>
+          </ul>
+          <p class="caption">on this page</p>
+          <ul>
+            <li><a href="#top">introduction</a></li>
+            <li><a href="#configuration">configuration</a></li>
+            <li><a href="#entries">default entries</a></li>
+            <li><a href="#install">installation</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="mobile navigation">
+        <a href="../">rstl</a>
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../">rstl</a></li>
+              <li>&raquo;</li>
+              <li class="active">pick</li>
+              <li class="wy-breadcrumbs-aside">
+                <a href="https://github.com/arozoid/rstl-pick">edit on GitHub</a>
+              </li>
+            </ul>
+            <hr/>
+          </div>
+
+          <div role="main" class="document">
+            <section id="top">
+              <h1>pick</h1>
+              <p>rstl-pick is a compact fuzzy-search picker for launching the terminal apps of the <a href="../sway/">rstl.sway</a> desktop, rendered by ratl 1.5.0 and newer with fallbacks for older releases, so it follows ratl's normal keyboard and mouse behavior</p>
+              <p>type in the separate search box to filter the entry list, use arrow keys or <code>j</code> and <code>k</code> to move through matches, and press enter to run, with editing the query always selecting the first matching entry while footer hints sit below the picker box</p>
+              <p>configured entry keys launch immediately, <code>q</code> or <code>esc</code> quits, and entries whose program is missing from the system are hidden automatically</p>
+            </section>
+
+            <section id="configuration">
+              <h2>configuration</h2>
+              <p>the picker is defined by a TOML file, so every launched program, key binding, and even the menu itself is yours to personalize</p>
+              <ul class="simple">
+                <li>default config at <code>${XDG_CONFIG_HOME:-~/.config}/rstl-pick/config.toml</code></li>
+                <li>override with <code>-C &lt;path&gt;</code> or <code>--config &lt;path&gt;</code></li>
+                <li>when the file is missing, rstl-pick writes the default menu there and uses it, while a malformed file is rejected with an error</li>
+              </ul>
+              <p>programs are found by searching every directory on <code>PATH</code>, with <code>~/.local/bin</code>, <code>~/bin</code>, and <code>$CARGO_HOME/bin</code> added to the front at startup because sway hands the picker a minimal system PATH rather than a login shell's</p>
+              <table class="docutils">
+                <thead><tr><th>field</th><th>meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><code>display</code></td><td>rows shown at once before the list scrolls, default 9</td></tr>
+                  <tr><td><code>border</code></td><td>box style such as <code>curved</code>, <code>square</code>, <code>double</code>, <code>dashed</code>, or <code>none</code></td></tr>
+                </tbody>
+              </table>
+              <p>an optional <code>[theme]</code> table accepts a <code>preset</code> of <code>forest</code>, <code>dark</code>, <code>catppuccin</code>, <code>nord</code>, <code>light</code>, or <code>mono</code>, plus individual color overrides</p>
+            </section>
+
+            <section id="entries">
+              <h2>default entries</h2>
+              <table class="docutils">
+                <thead><tr><th>entry</th><th>program</th><th>what it opens</th></tr></thead>
+                <tbody>
+                  <tr><td>network</td><td><code>nmtui</code></td><td>network configuration</td></tr>
+                  <tr><td>audio</td><td><code>wiremix</code></td><td>audio mixer</td></tr>
+                  <tr><td>clipboard</td><td><code>clipse</code></td><td>clipboard history</td></tr>
+                  <tr><td>bluetooth</td><td><code>bluetui</code></td><td>bluetooth devices</td></tr>
+                  <tr><td>icons</td><td><code>latuicon</code></td><td>emoji and icon picker, copied with <code>wl-copy</code></td></tr>
+                  <tr><td>files</td><td><code>spf</code> / <code>rovr</code> / <code>lf</code></td><td>first installed file manager</td></tr>
+                  <tr><td>partition</td><td><code>rparted</code></td><td>partition manager, key <code>g</code></td></tr>
+                  <tr><td>calculator</td><td><code>eva</code></td><td>calculator</td></tr>
+                  <tr><td>music</td><td><code>kew</code></td><td>music player</td></tr>
+                  <tr><td>calendar</td><td><code>chroncal</code></td><td>calendar and journal</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="install">
+              <h2>installation</h2>
+              <p>rstl-pick ships in <a href="../repo/">rstl.repo</a> and the <a href="../sway/">rstl.sway</a> desktop binds it to <code>win+o</code>, and the latest source release is v2.7.5 on <a href="https://github.com/arozoid/rstl-pick">GitHub</a></p>
+            </section>
+          </div>
+
+          <footer>
+            <hr/>
+            <div role="contentinfo">
+              <p>rstl / pick</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="../script.js" defer></script>
+</body>
+</html>

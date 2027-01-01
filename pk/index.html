@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pk · rstl</title>
+  <meta name="description" content="rstlpk, a minimal terminal polkit agent">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav class="wy-nav-side" aria-label="documentation navigation">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../" class="brand">rstl</a>
+          <div role="search">
+            <form class="wy-form" id="search-form">
+              <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
+            </form>
+          </div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation">
+          <p class="caption">projects</p>
+          <ul>
+            <li><a href="../sway/">sway</a></li>
+            <li><a href="../pk/">pk</a></li>
+            <li><a href="../repo/">repo</a></li>
+            <li><a href="../pick/">pick</a></li>
+            <li><a href="../linuz/">linuz</a></li>
+          </ul>
+          <p class="caption">on this page</p>
+          <ul>
+            <li><a href="#top">introduction</a></li>
+            <li><a href="#terminal">terminal</a></li>
+            <li><a href="#helper">helper compatibility</a></li>
+            <li><a href="#install">installation</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="mobile navigation">
+        <a href="../">rstl</a>
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../">rstl</a></li>
+              <li>&raquo;</li>
+              <li class="active">pk</li>
+              <li class="wy-breadcrumbs-aside">
+                <a href="https://github.com/arozoid/rstlpk">edit on GitHub</a>
+              </li>
+            </ul>
+            <hr/>
+          </div>
+
+          <div role="main" class="document">
+            <section id="top">
+              <h1>pk</h1>
+              <p>rstlpk, pronounced rustle polkit, is a very small and dependency-light polkit agent that opens a terminal for the password prompt instead of pulling in GTK or Qt, originally written for <a href="../sway/">rstl.sway</a></p>
+              <p>the latest release is v0.2.1, codename careful capybara, which tightens password handling, hardens helper compatibility, and makes the authentication flow more robust for real-world desktops</p>
+            </section>
+
+            <section id="terminal">
+              <h2>terminal</h2>
+              <p>by default rstlpk launches foot with the rstl.sway polkit config, and you can override the launcher through flags or environment variables</p>
+              <pre><code>rstlpk --terminal kitty --terminal-arg --class --terminal-arg rstlpk
+rstlpk -- foot -a rstlpk -T '{title}' --
+RSTLPK_TERMINAL=alacritty RSTLPK_TERMINAL_ARGS="--class rstlpk -T {title} -e" rstlpk</code></pre>
+              <p>arguments are passed before <code>sh -c &lt;prompt-script&gt;</code>, with <code>{title}</code> and <code>{app_id}</code> replaced wherever they appear</p>
+            </section>
+
+            <section id="helper">
+              <h2>helper compatibility</h2>
+              <p>password verification is delegated to polkit's privileged agent helper, preferring the setuid <code>polkit-agent-helper-1</code> binary on kernels at or below 6.4 and the polkit 127+ helper socket on newer kernels, with fallback when only one is available</p>
+              <table class="docutils">
+                <tbody>
+                  <tr><td><code>RSTLPK_HELPER</code></td><td>force <code>auto</code>, <code>setuid</code>, or <code>socket</code></td></tr>
+                  <tr><td><code>RSTLPK_HELPER_PATH</code></td><td>path to <code>polkit-agent-helper-1</code></td></tr>
+                  <tr><td><code>RSTLPK_HELPER_SOCKET</code></td><td>path to <code>agent-helper.socket</code></td></tr>
+                </tbody>
+              </table>
+              <p>the prompt is read without echo, written to a private 0600 temp file that is checked for symlinks and size, and zeroized after authentication, while concurrent prompts are serialized and in-flight work actually stops on cancellation</p>
+            </section>
+
+            <section id="install">
+              <h2>installation</h2>
+              <pre><code>git clone https://github.com/arozoid/rstlpk.git &amp;&amp; cd rstlpk
+./install.sh</code></pre>
+              <p>removal is <code>./install.sh --uninstall</code>, and packages are also available from <a href="../repo/">rstl.repo</a> for Arch, Void, and Fedora Linux</p>
+            </section>
+          </div>
+
+          <footer>
+            <hr/>
+            <div role="contentinfo">
+              <p>rstl / pk</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="../script.js" defer></script>
+</body>
+</html>

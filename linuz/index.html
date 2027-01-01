@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>linuz · rstl</title>
+  <meta name="description" content="rstl.linuz, a tiny kernel, module, and firmware set">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav class="wy-nav-side" aria-label="documentation navigation">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../" class="brand">rstl</a>
+          <div role="search">
+            <form class="wy-form" id="search-form">
+              <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
+            </form>
+          </div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation">
+          <p class="caption">projects</p>
+          <ul>
+            <li><a href="../sway/">sway</a></li>
+            <li><a href="../pk/">pk</a></li>
+            <li><a href="../repo/">repo</a></li>
+            <li><a href="../pick/">pick</a></li>
+            <li><a href="../linuz/">linuz</a></li>
+          </ul>
+          <p class="caption">on this page</p>
+          <ul>
+            <li><a href="#top">introduction</a></li>
+            <li><a href="#firmware">firmware and modules</a></li>
+            <li><a href="#releases">releases</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="mobile navigation">
+        <a href="../">rstl</a>
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../">rstl</a></li>
+              <li>&raquo;</li>
+              <li class="active">linuz</li>
+              <li class="wy-breadcrumbs-aside">
+                <a href="https://github.com/arozoid/rstl.linuz">edit on GitHub</a>
+              </li>
+            </ul>
+            <hr/>
+          </div>
+
+          <div role="main" class="document">
+            <section id="top">
+              <h1>linuz</h1>
+              <p>rstl.linuz is not necessarily a kernel, but an experiment in creating a tiny kernel, module, and firmware set that can be used by most people, inspired by Gentoo and other communities building driver sets under 20 MiB</p>
+              <p>it builds on CachyOS and produces the slim 7.4.0 kernel used by the <code>rstl</code> ISOs in <a href="../sway/">rstl.sway</a>, where the loop block device is compiled in so the initrd needs no <code>loop.ko</code></p>
+            </section>
+
+            <section id="firmware">
+              <h2>firmware and modules</h2>
+              <p>the build scripts fetch a firmware set with <code>config/fetch-firmware.sh</code> using <code>fdrv</code>, <code>blend</code>, <code>vdpup</code>, or <code>modern</code>, then trim modules with <code>config/live-trim.sh</code> and prune firmware with <code>config/firmware-trim.sh</code> so the tree only keeps what the shipped modules request</p>
+              <p>GPU blobs and runtime-named Bluetooth families are kept whole because their filenames are chosen by the device at run time rather than by modinfo, while Intel iwlwifi, Qualcomm, Realtek, and MediaTek directories are pruned to requested files</p>
+              <p>the resulting module tree is about 32 MiB compressed, and the firmware overlay used by rstl ISOs carries only the files missing from the shared FirstRib <code>01firmware.sfs</code></p>
+            </section>
+
+            <section id="releases">
+              <h2>releases</h2>
+              <p>daily releases are tagged <code>daily-YYYY.MM.DD</code> and publish a kernel config, version string, and three tarballs at zstd levels 3, 19, and long 19</p>
+              <pre><code>config
+kernel-version
+rstl-linuz-daily-2027.01.01-l3.tar.zst
+rstl-linuz-daily-2027.01.01.tar.zst
+rstl-linuz-daily-2027.01.01-long.tar.zst</code></pre>
+              <p>the latest release is <a href="https://github.com/arozoid/rstl.linuz/releases/latest">rstl-linuz 7.4.0</a>, and the <code>-long</code> archive is what <a href="../sway/">rstl.sway</a> fetches when preparing kernel assets</p>
+            </section>
+          </div>
+
+          <footer>
+            <hr/>
+            <div role="contentinfo">
+              <p>rstl / linuz</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="../script.js" defer></script>
+</body>
+</html>
