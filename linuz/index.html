@@ -57,7 +57,7 @@
           <div role="main" class="document">
             <section id="top">
               <h1>rstl.linuz</h1>
-              <p>a tiny kernel, module, and firmware set based on the latest kernel versions that can be used by most people, inspired by Gentoo and other communities building driver sets under 20 MiB (even though this is not on that scale)</p>
+              <p>a lightweight and feature complete kernel set based on the latest kernel versions, with a trimmed module and firmware tree that works for most people, inspired by Gentoo and other communities building small driver sets</p>
               <p>it builds on CachyOS and produces the slimmed 7.4.0 kernel used by the <code>rstl</code> ISOs in <a href="../sway/">rstl.sway</a>, where the loop block device is compiled in so the initrd needs no <code>loop.ko</code></p>
             </section>
 
@@ -65,7 +65,7 @@
               <h2>firmware and modules</h2>
               <p>the build scripts fetch a firmware set with <code>config/fetch-firmware.sh</code> using <code>fdrv</code>, <code>blend</code>, <code>vdpup</code>, or <code>modern</code>, then trim modules with <code>config/live-trim.sh</code> and prune firmware with <code>config/firmware-trim.sh</code> so the tree only keeps what the shipped modules request</p>
               <p>GPU blobs and runtime-named Bluetooth families are kept whole because their filenames are chosen by the device at run time rather than by modinfo, while Intel iwlwifi, Qualcomm, Realtek, and MediaTek directories are pruned to requested files</p>
-              <p>the resulting module tree is about 32 MiB compressed, and the firmware overlay used by rstl ISOs is only about 4 KiB, carrying the few files missing from the shared FirstRib <code>01firmware.sfs</code></p>
+              <p>the resulting module tree is about 32 MiB compressed, and the <code>rstl</code> ISOs ship the complete modinfo-trimmed firmware tree from the release as <code>01firmware.sfs</code>, so modern GPU, WiFi, and Bluetooth hardware keeps all the blobs it needs</p>
             </section>
 
             <section id="releases">

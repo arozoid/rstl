@@ -152,44 +152,44 @@ sudo bin/binstall --root --yes</code></pre>
                 <tbody>
                   <tr><td>base bootstrap + -Syu (Artix base, runit)</td><td>~662 MiB</td><td>n/a</td></tr>
                   <tr><td>desktop package group (full edition)</td><td>~490 MiB</td><td>n/a</td></tr>
-                  <tr><td>rootfs (install-vim-firefox, v1)</td><td>~1.4–1.5 GiB</td><td>632 MiB (<code>07rootfs.sfs</code>)</td></tr>
+                  <tr><td>rootfs (install-vim-firefox, v1)</td><td>~1.4–1.5 GiB</td><td>635 MiB (<code>07rootfs.sfs</code>)</td></tr>
                   <tr><td>rootfs (install-vim, v1)</td><td>~1.1 GiB</td><td>441 MiB (<code>07rootfs.sfs</code>)</td></tr>
-                  <tr><td>resulting ISO (install-vim-firefox, cachyos v1)</td><td>~3.2 GiB extracted</td><td>959 MiB</td></tr>
+                  <tr><td>resulting ISO (install-vim-firefox, cachyos v1)</td><td>~3.2 GiB extracted</td><td>969 MiB</td></tr>
                 </tbody>
               </table>
-              <p>compression is roughly 2.3× on a complete Firefox rootfs. most of the savings come from Firefox's large binary and resource files, ELF stripping, and stripped docs and locales. an ISO adds <code>00modules.sfs</code>, <code>01firmware.sfs</code>, optional <code>02rstl-fw.sfs</code>, <code>initrd.gz</code>, <code>vmlinuz</code>, and grub on top of <code>07rootfs.sfs</code>.</p>
+              <p>compression is roughly 2.3× on a complete Firefox rootfs. most of the savings come from Firefox's large binary and resource files, ELF stripping, and stripped docs and locales. an ISO adds <code>00modules.sfs</code>, <code>01firmware.sfs</code>, <code>initrd.gz</code>, <code>vmlinuz</code>, and grub on top of <code>07rootfs.sfs</code>.</p>
 
               <h3>idle memory</h3>
               <p>measured at idle on 8 GiB of RAM with sway running, the desktop uses roughly <strong>6–8% of RAM including page cache</strong> (~480–640 MiB) and <strong>about 200 MiB excluding cache</strong>. <em>both figures are RSS</em>, so real usage could be even lower.</p>
               <p><abbr title="Resident Set Size">RSS</abbr> (resident set size) counts every physical page mapped by a process, including shared libraries and cached files used by multiple processes. <abbr title="Proportional Set Size">PSS</abbr> (proportional set size) divides shared pages by the number of processes mapping them, so it reflects the <em>actual</em> memory attributed to a group of processes without double-counting shared libraries. summing RSS across sway, foot, yambar, and their shared <code>libc</code>/<code>mesa</code>/<code>pipewire</code> libraries overcounts memory. PSS would be smaller, making the true idle footprint of the desktop even less than 200 MiB non-cache.</p>
 
-              <h3>ISO size by kernel (release 20270101-1)</h3>
-              <p>all three kernels share the same <code>07rootfs.sfs</code> and the stock 110 MiB <code>01firmware.sfs</code> from FirstRib, so ISO size differences come almost entirely from the kernel's module tree (<code>00modules.sfs</code>) and initrd. the rstl kernel adds only a tiny 4 KiB <code>02rstl-fw.sfs</code> overlay containing the few firmware files missing from the shared layer:</p>
+              <h3>ISO size by kernel (release 20261230-1)</h3>
+              <p>all three kernels share the same <code>07rootfs.sfs</code>, so ISO size differences come from the kernel's module tree (<code>00modules.sfs</code>), initrd, and firmware layer. cachyos and vdpup share the stock 110 MiB FirstRib <code>01firmware.sfs</code>, while rstl ships its complete modinfo-trimmed firmware tree from rstl.linuz as <code>01firmware.sfs</code>, which is ~144 MiB larger but covers modern GPU, WiFi, and Bluetooth hardware:</p>
               <table class="docutils">
                 <thead><tr><th>kernel</th><th>vmlinuz</th><th>00modules.sfs</th><th>initrd.gz</th><th>01firmware.sfs</th><th>install-vim v1 ISO</th></tr></thead>
                 <tbody>
-                  <tr><td>cachyos</td><td>17 MiB</td><td>~120 MiB (7.3.9-1-cachyos)</td><td>35 MiB</td><td>110 MiB</td><td>775 MiB</td></tr>
-                  <tr><td>rstl</td><td>13 MiB</td><td>32 MiB (7.4.0 rstl.linuz)</td><td>3.6 MiB</td><td>110 MiB + 4 KiB overlay</td><td>619 MiB</td></tr>
-                  <tr><td>vdpup</td><td>11 MiB</td><td>72 MiB (6.1.52 huge kernel)</td><td>0.7 MiB</td><td>110 MiB</td><td>655 MiB</td></tr>
+                  <tr><td>cachyos</td><td>17 MiB</td><td>~120 MiB (7.3.9-1-cachyos)</td><td>35 MiB</td><td>110 MiB</td><td>776 MiB</td></tr>
+                  <tr><td>rstl</td><td>13 MiB</td><td>32 MiB (7.4.0 rstl.linuz)</td><td>3.6 MiB</td><td>~254 MiB (full rstl tree)</td><td>764 MiB</td></tr>
+                  <tr><td>vdpup</td><td>11 MiB</td><td>72 MiB (6.1.52 huge kernel)</td><td>0.7 MiB</td><td>110 MiB</td><td>656 MiB</td></tr>
                 </tbody>
               </table>
 
               <h3>ISO size by config and CPU tier</h3>
-              <p>release 20270101-1 compressed ISO sizes, MiB (v1 tier; v2 is within 1 MiB and v3 is ~7 MiB larger):</p>
+              <p>release 20261230-1 compressed ISO sizes, MiB (v1 tier; v2 is within 1 MiB and v3 is ~7 MiB larger):</p>
               <table class="docutils">
                 <thead><tr><th>config</th><th>cachyos</th><th>rstl</th><th>vdpup</th></tr></thead>
                 <tbody>
-                  <tr><td>binstall-standard</td><td>706</td><td>550</td><td>585</td></tr>
-                  <tr><td>binstall-firefox</td><td>904</td><td>748</td><td>784</td></tr>
-                  <tr><td>minstall-vim</td><td>731</td><td>575</td><td>611</td></tr>
-                  <tr><td>minstall-mouse</td><td>744</td><td>588</td><td>624</td></tr>
-                  <tr><td>install-vim</td><td>775</td><td>619</td><td>655</td></tr>
-                  <tr><td>install-mouse</td><td>783</td><td>627</td><td>663</td></tr>
-                  <tr><td>install-vim-firefox</td><td>959</td><td>803</td><td>838</td></tr>
-                  <tr><td>install-mouse-firefox</td><td>967</td><td>811</td><td>846</td></tr>
+                  <tr><td>binstall-standard</td><td>705</td><td>693</td><td>585</td></tr>
+                  <tr><td>binstall-firefox</td><td>904</td><td>891</td><td>783</td></tr>
+                  <tr><td>minstall-vim</td><td>731</td><td>719</td><td>611</td></tr>
+                  <tr><td>minstall-mouse</td><td>744</td><td>732</td><td>624</td></tr>
+                  <tr><td>install-vim</td><td>776</td><td>764</td><td>656</td></tr>
+                  <tr><td>install-mouse</td><td>784</td><td>772</td><td>664</td></tr>
+                  <tr><td>install-vim-firefox</td><td>969</td><td>957</td><td>849</td></tr>
+                  <tr><td>install-mouse-firefox</td><td>978</td><td>965</td><td>857</td></tr>
                 </tbody>
               </table>
-              <p>Firefox adds ~190–200 MiB compressed, while the full <code>install</code> flavor adds ~45–50 MiB over <code>minstall</code>. <code>binstall</code> is the smallest desktop, with no editor, lock screen, idle manager, or clipboard daemon. three CPU tiers (<code>v1</code>, <code>v2</code>, <code>v3</code>) select ALHP and CachyOS optimized repositories. <code>v4</code> (AVX-512) is excluded from CI because it signals SIGILL on hosts without AVX-512. the <code>rstl</code> kernel is now about 156 MiB smaller than <code>cachyos</code> for the same config, because it shares the stock firmware layer instead of repacking the full 254 MiB rstl.linuz firmware tree. all 90 ISOs in 20270101-1 are complete, including <code>v2</code>.</p>
+              <p>Firefox adds ~190–200 MiB compressed, while the full <code>install</code> flavor adds ~45–50 MiB over <code>minstall</code>. <code>binstall</code> is the smallest desktop, with no editor, lock screen, idle manager, or clipboard daemon. three CPU tiers (<code>v1</code>, <code>v2</code>, <code>v3</code>) select ALHP and CachyOS optimized repositories. <code>v4</code> (AVX-512) is excluded from CI because it signals SIGILL on hosts without AVX-512. the <code>rstl</code> kernel saves ~90 MiB on modules and ~31 MiB on the initrd versus <code>cachyos</code>, which more than offsets its larger firmware tree and leaves it ~12 MiB smaller overall. all 90 ISOs in 20261230-1 are complete, including <code>v2</code>.</p>
 
               <h3>render latency</h3>
               <p><code>ratl --schema</code> loads the 238 KiB API reference (2,002 labels, 35 boxes, 59 tables, 198 buttons) after viewport clipping, <code>Cow</code> fast paths, per-scroll-ID buffers, and element-height memoization. the release schema test takes ~0.07 s, steady-state frames take ~1–2 ms, and interactive PTY latency has dropped from 35–59 ms to ~2–3 ms per frame. wheel scrolling is animated at no more than 2 terminal rows per frame (~60 fps), with root <code>scroll-speed</code> set to 0.7 by default.</p>
