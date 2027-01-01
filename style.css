@@ -167,38 +167,57 @@ footer hr { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0 12p
 
 .nav-toggle {
   display: none;
+  margin-left: auto;
   background: none;
   border: 0;
   color: #ffffff;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1;
-  padding: 2px 8px 2px 0;
+  padding: 4px 2px 4px 12px;
   cursor: pointer;
+  transition: transform 180ms ease, opacity 180ms ease;
 }
+.nav-toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
 img.sixteen-nine {
-	width: 66vw;
-	height: calc(56.25*0.66)vw;
+  width: 66vw;
+  height: calc(56.25*0.66)vw;
 }
 
 @media (max-width: 768px) {
   .wy-nav-side {
-    display: none;
     position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
     width: 240px;
     z-index: 300;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 220ms cubic-bezier(0.22, 0.8, 0.3, 1),
+                visibility 0s linear 220ms;
   }
-  body.nav-open .wy-nav-side { display: block; }
+  body.nav-open .wy-nav-side {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 220ms cubic-bezier(0.22, 0.8, 0.3, 1),
+                visibility 0s linear 0s;
+  }
   .wy-body-mask {
-    display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
     z-index: 250;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
   }
+  body.nav-open .wy-body-mask {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 220ms ease, visibility 0s linear 0s;
+  }
+  body.nav-open .nav-toggle { transform: rotate(90deg); }
   .wy-nav-content-wrap { margin-left: 0; }
   .wy-nav-top {
     display: flex;
@@ -220,6 +239,10 @@ img.sixteen-nine {
     width: 90vw !important;
     height: calc(56.25*0.9)vw !important;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wy-nav-side, .wy-body-mask, .nav-toggle { transition: none; }
 }
 
 /* subtle per-project greens on the front page list */
