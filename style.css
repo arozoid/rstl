@@ -176,6 +176,11 @@ footer hr { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0 12p
   cursor: pointer;
 }
 
+img.sixteen-nine {
+	width: 66vw;
+	height: calc(56.25*0.66)vw;
+}
+
 @media (max-width: 768px) {
   .wy-nav-side {
     display: none;
@@ -211,7 +216,7 @@ footer hr { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0 12p
   .nav-toggle { display: inline-block; }
   .wy-nav-content { padding: 1.1em 1.2em; }
   .wy-breadcrumbs-aside { display: none; }
-  img {
+  img.sixteen-nine {
     width: 90vw !important;
     height: calc(56.25*0.9)vw !important;
   }
