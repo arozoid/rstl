@@ -27,3 +27,29 @@ search.addEventListener('input', () => {
     link.parentElement.style.display = match ? '' : 'none';
   });
 });
+
+// mobile hamburger menu
+const navToggle = document.getElementById('nav-toggle');
+const navSide = document.getElementById('wy-nav-side');
+let mask = document.querySelector('.wy-body-mask');
+if (!mask) {
+  mask = document.createElement('div');
+  mask.className = 'wy-body-mask';
+  document.body.appendChild(mask);
+}
+
+function setNav(open) {
+  document.body.classList.toggle('nav-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+
+navToggle.addEventListener('click', () => {
+  setNav(!document.body.classList.contains('nav-open'));
+});
+mask.addEventListener('click', () => setNav(false));
+navSide.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setNav(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setNav(false);
+});

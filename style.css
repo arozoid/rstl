@@ -165,17 +165,50 @@ thead th { background: var(--field-bg); color: var(--ink); font-weight: 700; }
 footer { color: var(--muted); font-size: 12px; }
 footer hr { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0 12px; }
 
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 8px 2px 0;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
-  .wy-nav-side { display: none; }
+  .wy-nav-side {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 240px;
+    z-index: 300;
+  }
+  body.nav-open .wy-nav-side { display: block; }
+  .wy-body-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 250;
+  }
   .wy-nav-content-wrap { margin-left: 0; }
   .wy-nav-top {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     background: var(--accent);
     color: #ffffff;
     padding: 0.65em 1.1em;
     font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 200;
   }
   .wy-nav-top a { color: #ffffff; }
+  .nav-toggle { display: inline-block; }
   .wy-nav-content { padding: 1.1em 1.2em; }
   .wy-breadcrumbs-aside { display: none; }
 }
