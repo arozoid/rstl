@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sway · rstl</title>
-  <meta name="description" content="rstl.sway is an ultra lean sway desktop for arch, artix, fedora, and void linux.">
+  <title>rstl · sway</title>
+  <meta name="description" content="a very simple and lean distro and dotfile set that avoids any kind of friction">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="wy-body-for-nav">
@@ -12,7 +12,7 @@
     <nav class="wy-nav-side" aria-label="documentation navigation">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
-          <a href="#top" class="brand">sway</a>
+          <a href="#top" class="brand">rstl.sway</a>
           <div role="search">
             <form class="wy-form" id="search-form">
               <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
@@ -22,8 +22,7 @@
         <div class="wy-menu wy-menu-vertical" role="navigation">
           <p class="caption">getting started</p>
           <ul>
-            <li><a href="../">rstl</a></li>
-            <li><a href="#install">sway / installation</a></li>
+            <li><a href="#install">installation</a></li>
             <li><a href="#editions">editions</a></li>
             <li><a href="#stack">the stack</a></li>
           </ul>
@@ -55,9 +54,7 @@
             <ul class="wy-breadcrumbs">
               <li><a href="../">rstl</a></li>
               <li>&raquo;</li>
-              <li><a href="index.html">sway</a></li>
-              <li>&raquo;</li>
-              <li class="active">rstl.sway</li>
+              <li class="active">sway</li>
               <li class="wy-breadcrumbs-aside">
                 <a href="https://github.com/arozoid/rstl.sway/blob/main/README.md">edit on GitHub</a>
               </li>
@@ -68,9 +65,10 @@
           <div role="main" class="document">
             <section id="top">
               <h1>rstl.sway</h1>
-              <p>an ultra lean and minimalistic sway desktop for void, fedora, arch, and artix linux. designed to make the most of your screen space while keeping essential desktop features and resource usage low, especially on laptops.</p>
+	      <p>a very lean and minimalistic sway-based distro and dotfile set running on Artix Linux (also supporting Arch, Fedora, and Void)</p>
+	      <p>designed to make the most of your screen space while keeping essential desktop features and resource usage low, for any kind or era of computer.</p>
               <dl class="simple">
-                <dt><a href="#install">sway / installation</a></dt><dd>clone the dotfiles and run the installer</dd>
+                <dt><a href="#install">installation</a></dt><dd>clone the dotfiles and run the installer</dd>
                 <dt><a href="https://github.com/arozoid/rstl.sway/releases/latest">weekly ISOs</a></dt><dd>90 weekly prebuilt frugal ISOs</dd>
                 <dt><a href="#benchmarks">benchmarks &amp; footprint</a></dt><dd>package counts, image sizes, and render latency</dd>
               </dl>
@@ -170,11 +168,10 @@ sudo bin/binstall --root --yes</code></pre>
                 <thead><tr><th>kernel</th><th>vmlinuz</th><th>00modules.sfs</th><th>initrd.gz</th><th>01firmware.sfs</th><th>install-vim v1 ISO</th></tr></thead>
                 <tbody>
                   <tr><td>cachyos</td><td>17 MiB</td><td>~120 MiB (7.3.9-1-cachyos)</td><td>35 MiB</td><td>110 MiB</td><td>776 MiB</td></tr>
-                  <tr><td>rstl</td><td>13 MiB</td><td>32 MiB (7.4.0 rstl.linuz)</td><td>3.6 MiB</td><td>~110 MiB (repacked)</td><td>764 MiB</td></tr>
+                  <tr><td>rstl</td><td>13 MiB</td><td>32 MiB (7.4.0 rstl.linuz)</td><td>3.6 MiB</td><td>~144 MiB (repacked)</td><td>764 MiB</td></tr>
                   <tr><td>vdpup</td><td>11 MiB</td><td>72 MiB (6.1.52 huge kernel)</td><td>0.7 MiB</td><td>110 MiB</td><td>656 MiB</td></tr>
                 </tbody>
               </table>
-              <p>the module savings alone don't explain the ISO order. the firmware layer does. <strong>cachyos</strong> ships a stock <code>01firmware.sfs</code> of 110 MiB, a large loadable module tree (~120 MiB), and a 35 MiB initrd with the loop module baked in. <strong>rstl</strong> uses a slim custom kernel from <a href="https://github.com/arozoid/rstl.linuz">rstl.linuz</a> with only 32 MiB of <code>00modules.sfs</code> and a 3.6 MiB initrd. its modules are built into the kernel, so no <code>loop.ko</code> is needed. this saves ~90 MiB on modules and ~31 MiB on the initrd compared with cachyos. however, it repacks its own <code>rstl-firmware.sfs</code> at <strong>254 MiB</strong>, using the full firmware tree from the release archive. that's ~144 MiB more than the stock 110 MiB firmware layer, which more than cancels the savings and leaves rstl ~12 MiB smaller overall. <strong>vdpup</strong> is ~120 MiB smaller than cachyos because its FirstRib huge kernel 6.1.52 bundles most drivers directly into the kernel. it needs only 72 MiB of modules and a 700 KiB initrd while reusing the stock 110 MiB firmware layer.</p>
 
               <h3>ISO size by config and CPU tier</h3>
               <p>release 20261230-1 compressed ISO sizes, MiB (v1 tier; v2 is within 1 MiB and v3 is ~7 MiB larger):</p>
@@ -270,7 +267,7 @@ sudo bin/binstall --root --yes</code></pre>
           <footer>
             <hr/>
             <div role="contentinfo">
-              <p>rstl.sway · authored by arozoid</p>
+              <p>rstl / sway</p>
             </div>
           </footer>
         </div>
