@@ -65,7 +65,7 @@
               <h2>firmware and modules</h2>
               <p>the build scripts fetch a firmware set with <code>config/fetch-firmware.sh</code> using <code>fdrv</code>, <code>blend</code>, <code>vdpup</code>, or <code>modern</code>, then trim modules with <code>config/live-trim.sh</code> and prune firmware with <code>config/firmware-trim.sh</code> so the tree only keeps what the shipped modules request</p>
               <p>GPU blobs and runtime-named Bluetooth families are kept whole because their filenames are chosen by the device at run time rather than by modinfo, while Intel iwlwifi, Qualcomm, Realtek, and MediaTek directories are pruned to requested files</p>
-              <p>the resulting module tree is about 32 MiB compressed, and the firmware overlay used by rstl ISOs carries only the files missing from the shared FirstRib <code>01firmware.sfs</code></p>
+              <p>the resulting module tree is about 32 MiB compressed, and the firmware overlay used by rstl ISOs is only about 4 KiB, carrying the few files missing from the shared FirstRib <code>01firmware.sfs</code></p>
             </section>
 
             <section id="releases">
