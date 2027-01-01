@@ -60,17 +60,16 @@
           <div role="main" class="document">
             <section id="top">
               <h1>pk</h1>
-              <p>rstlpk, pronounced rustle polkit, is a very small and dependency-light polkit agent that opens a terminal for the password prompt instead of pulling in GTK or Qt, originally written for <a href="../sway/">rstl.sway</a></p>
-              <p>the latest release is v0.2.1, codename careful capybara, which tightens password handling, hardens helper compatibility, and makes the authentication flow more robust for real-world desktops</p>
+              <p>rstlpk, pronounced rustle polkit, is a very small and dependency-light polkit agent that opens a terminal for the password prompt instead of pulling in GTK or Qt, originally written for <a href="../sway/">rstl.sway</a>. the latest release is v0.2.1, codename careful capybara, which tightens password handling, hardens helper compatibility, and makes the authentication flow more robust for real-world desktops</p>
             </section>
 
             <section id="terminal">
               <h2>terminal</h2>
-              <p>by default rstlpk launches foot with the rstl.sway polkit config, and you can override the launcher through flags or environment variables</p>
+              <p>by default, rstlpk launches foot with the rstl.sway polkit config, and you can override the launcher through flags or environment variables when your desktop uses a different terminal:</p>
               <pre><code>rstlpk --terminal kitty --terminal-arg --class --terminal-arg rstlpk
 rstlpk -- foot -a rstlpk -T '{title}' --
 RSTLPK_TERMINAL=alacritty RSTLPK_TERMINAL_ARGS="--class rstlpk -T {title} -e" rstlpk</code></pre>
-              <p>arguments are passed before <code>sh -c &lt;prompt-script&gt;</code>, with <code>{title}</code> and <code>{app_id}</code> replaced wherever they appear</p>
+              <p>arguments are passed before <code>sh -c &lt;prompt-script&gt;</code>, with <code>{title}</code> and <code>{app_id}</code> replaced wherever they appear in the command line</p>
             </section>
 
             <section id="helper">
@@ -83,14 +82,14 @@ RSTLPK_TERMINAL=alacritty RSTLPK_TERMINAL_ARGS="--class rstlpk -T {title} -e" rs
                   <tr><td><code>RSTLPK_HELPER_SOCKET</code></td><td>path to <code>agent-helper.socket</code></td></tr>
                 </tbody>
               </table>
-              <p>the prompt is read without echo, written to a private 0600 temp file that is checked for symlinks and size, and zeroized after authentication, while concurrent prompts are serialized and in-flight work actually stops on cancellation</p>
+              <p>the prompt is read without echo, written to a private 0600 temp file that is checked for symlinks and size, and zeroized after authentication, while concurrent prompts are serialized and in-flight work actually stops on cancellation, so a stray prompt cannot leave a password sitting around</p>
             </section>
 
             <section id="install">
               <h2>installation</h2>
               <pre><code>git clone https://github.com/arozoid/rstlpk.git &amp;&amp; cd rstlpk
 ./install.sh</code></pre>
-              <p>removal is <code>./install.sh --uninstall</code>, and packages are also available from <a href="../repo/">rstl.repo</a> for Arch, Void, and Fedora Linux</p>
+              <p>removal is <code>./install.sh --uninstall</code>, and packages are also available from <a href="../repo/">rstl.repo</a> for Arch, Void, and Fedora Linux, so you do not have to build it yourself if you already use that repository</p>
             </section>
           </div>
 
