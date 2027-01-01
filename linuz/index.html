@@ -12,7 +12,7 @@
     <nav class="wy-nav-side" aria-label="documentation navigation">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
-          <a href="../" class="brand">rstl</a>
+          <a href="#top" class="brand">linuz</a>
           <div role="search">
             <form class="wy-form" id="search-form">
               <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
@@ -20,14 +20,6 @@
           </div>
         </div>
         <div class="wy-menu wy-menu-vertical" role="navigation">
-          <p class="caption">projects</p>
-          <ul>
-            <li><a href="../sway/">sway</a></li>
-            <li><a href="../pk/">pk</a></li>
-            <li><a href="../repo/">repo</a></li>
-            <li><a href="../pick/">pick</a></li>
-            <li><a href="../linuz/">linuz</a></li>
-          </ul>
           <p class="caption">on this page</p>
           <ul>
             <li><a href="#top">introduction</a></li>
@@ -60,19 +52,19 @@
             <section id="top">
               <h1>linuz</h1>
               <p>rstl.linuz is not necessarily a kernel, but an experiment in creating a tiny kernel, module, and firmware set that can be used by most people, inspired by Gentoo and other communities building driver sets under 20 MiB</p>
-. it builds on CachyOS and produces the slim 7.4.0 kernel used by the <code>rstl</code> ISOs in <a href="../sway/">rstl.sway</a>, where the loop block device is compiled in so the initrd needs no <code>loop.ko</code></p>
+              <p>it builds on CachyOS and produces the slim 7.4.0 kernel used by the <code>rstl</code> ISOs in <a href="../sway/">rstl.sway</a>, where the loop block device is compiled in so the initrd needs no <code>loop.ko</code></p>
             </section>
 
             <section id="firmware">
               <h2>firmware and modules</h2>
               <p>the build scripts fetch a firmware set with <code>config/fetch-firmware.sh</code> using <code>fdrv</code>, <code>blend</code>, <code>vdpup</code>, or <code>modern</code>, then trim modules with <code>config/live-trim.sh</code> and prune firmware with <code>config/firmware-trim.sh</code> so the tree only keeps what the shipped modules request</p>
-. GPU blobs and runtime-named Bluetooth families are kept whole because their filenames are chosen by the device at run time rather than by modinfo, while Intel iwlwifi, Qualcomm, Realtek, and MediaTek directories are pruned to requested files</p>
+              <p>GPU blobs and runtime-named Bluetooth families are kept whole because their filenames are chosen by the device at run time rather than by modinfo, while Intel iwlwifi, Qualcomm, Realtek, and MediaTek directories are pruned to requested files</p>
               <p>the resulting module tree is about 32 MiB compressed, and the firmware overlay used by rstl ISOs carries only the files missing from the shared FirstRib <code>01firmware.sfs</code></p>
             </section>
 
             <section id="releases">
               <h2>releases</h2>
-              <p>daily releases are tagged <code>daily-YYYY.MM.DD</code> and publish a kernel config, version string, and three tarballs at zstd levels 3, 19, and long 19, so you can pick the compression tradeoff that fits your machine</p>
+              <p>daily releases are tagged <code>daily-YYYY.MM.DD</code> and publish a kernel config, version string, and three tarballs at zstd levels 3, 19, and long 19</p>
               <pre><code>config
 kernel-version
 rstl-linuz-daily-2027.01.01-l3.tar.zst

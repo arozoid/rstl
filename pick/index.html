@@ -12,7 +12,7 @@
     <nav class="wy-nav-side" aria-label="documentation navigation">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
-          <a href="../" class="brand">rstl</a>
+          <a href="#top" class="brand">pick</a>
           <div role="search">
             <form class="wy-form" id="search-form">
               <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
@@ -20,14 +20,6 @@
           </div>
         </div>
         <div class="wy-menu wy-menu-vertical" role="navigation">
-          <p class="caption">projects</p>
-          <ul>
-            <li><a href="../sway/">sway</a></li>
-            <li><a href="../pk/">pk</a></li>
-            <li><a href="../repo/">repo</a></li>
-            <li><a href="../pick/">pick</a></li>
-            <li><a href="../linuz/">linuz</a></li>
-          </ul>
           <p class="caption">on this page</p>
           <ul>
             <li><a href="#top">introduction</a></li>
@@ -61,18 +53,19 @@
             <section id="top">
               <h1>pick</h1>
               <p>rstl-pick is a compact fuzzy-search picker for launching the terminal apps of the <a href="../sway/">rstl.sway</a> desktop, rendered by ratl 1.5.0 and newer with fallbacks for older releases, so it follows ratl's normal keyboard and mouse behavior</p>
-              <p>type in the separate search box to filter the entry list, use arrow keys or <code>j</code> and <code>k</code> to move through matches, and press enter to run, with editing the query always selecting the first matching entry while footer hints sit below the picker box. configured entry keys launch immediately, <code>q</code> or <code>esc</code> quits, and entries whose program is missing from the system are hidden automatically, so the menu stays honest about what is actually installed</p>
+              <p>type in the separate search box to filter the entry list, use arrow keys or <code>j</code> and <code>k</code> to move through matches, and press enter to run, with editing the query always selecting the first matching entry while footer hints sit below the picker box</p>
+              <p>configured entry keys launch immediately, <code>q</code> or <code>esc</code> quits, and entries whose program is missing from the system are hidden automatically</p>
             </section>
 
             <section id="configuration">
               <h2>configuration</h2>
-              <p>the picker is defined by a TOML file, so every launched program, key binding, and even the menu itself is yours to personalize without touching the binary</p>
+              <p>the picker is defined by a TOML file, so every launched program, key binding, and even the menu itself is yours to personalize</p>
               <ul class="simple">
                 <li>default config at <code>${XDG_CONFIG_HOME:-~/.config}/rstl-pick/config.toml</code></li>
                 <li>override with <code>-C &lt;path&gt;</code> or <code>--config &lt;path&gt;</code></li>
                 <li>when the file is missing, rstl-pick writes the default menu there and uses it, while a malformed file is rejected with an error</li>
               </ul>
-              <p>programs are found by searching every directory on <code>PATH</code>, with <code>~/.local/bin</code>, <code>~/bin</code>, and <code>$CARGO_HOME/bin</code> added to the front at startup because sway hands the picker a minimal system PATH rather than the one a login shell builds, which is what lets apps installed for your own user show up and run</p>
+              <p>programs are found by searching every directory on <code>PATH</code>, with <code>~/.local/bin</code>, <code>~/bin</code>, and <code>$CARGO_HOME/bin</code> added to the front at startup because sway hands the picker a minimal system PATH rather than a login shell's</p>
               <table class="docutils">
                 <thead><tr><th>field</th><th>meaning</th></tr></thead>
                 <tbody>
@@ -80,7 +73,7 @@
                   <tr><td><code>border</code></td><td>box style such as <code>curved</code>, <code>square</code>, <code>double</code>, <code>dashed</code>, or <code>none</code></td></tr>
                 </tbody>
               </table>
-              <p>an optional <code>[theme]</code> table accepts a <code>preset</code> of <code>forest</code>, <code>dark</code>, <code>catppuccin</code>, <code>nord</code>, <code>light</code>, or <code>mono</code>, plus individual color overrides if you want the card to match the rest of your desktop</p>
+              <p>an optional <code>[theme]</code> table accepts a <code>preset</code> of <code>forest</code>, <code>dark</code>, <code>catppuccin</code>, <code>nord</code>, <code>light</code>, or <code>mono</code>, plus individual color overrides</p>
             </section>
 
             <section id="entries">
@@ -104,7 +97,7 @@
 
             <section id="install">
               <h2>installation</h2>
-              <p>rstl-pick ships in <a href="../repo/">rstl.repo</a> and the <a href="../sway/">rstl.sway</a> desktop binds it to <code>win+o</code>, while the latest source release is v2.7.5 on <a href="https://github.com/arozoid/rstl-pick">GitHub</a></p>
+              <p>rstl-pick ships in <a href="../repo/">rstl.repo</a> and the <a href="../sway/">rstl.sway</a> desktop binds it to <code>win+o</code>, and the latest source release is v2.7.5 on <a href="https://github.com/arozoid/rstl-pick">GitHub</a></p>
             </section>
           </div>
 

@@ -12,7 +12,7 @@
     <nav class="wy-nav-side" aria-label="documentation navigation">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
-          <a href="../" class="brand">rstl</a>
+          <a href="#top" class="brand">repo</a>
           <div role="search">
             <form class="wy-form" id="search-form">
               <input type="text" id="search-input" placeholder="Search docs" aria-label="Search docs">
@@ -20,14 +20,6 @@
           </div>
         </div>
         <div class="wy-menu wy-menu-vertical" role="navigation">
-          <p class="caption">projects</p>
-          <ul>
-            <li><a href="../sway/">sway</a></li>
-            <li><a href="../pk/">pk</a></li>
-            <li><a href="../repo/">repo</a></li>
-            <li><a href="../pick/">pick</a></li>
-            <li><a href="../linuz/">linuz</a></li>
-          </ul>
           <p class="caption">on this page</p>
           <ul>
             <li><a href="#top">introduction</a></li>
@@ -65,7 +57,7 @@
 
             <section id="layout">
               <h2>repository layout</h2>
-              <p>all package sources live in one place under <code>pkgbuilds/&lt;pkg&gt;/PKGBUILD</code> alongside any helper files that package needs, with no separate per-distribution source directories to keep in sync</p>
+              <p>all package sources live in one place under <code>pkgbuilds/&lt;pkg&gt;/PKGBUILD</code> alongside any helper files that package needs, with no separate per-distribution source directories</p>
               <table class="docutils">
                 <thead><tr><th>endpoint</th><th>format</th><th>how it is built</th></tr></thead>
                 <tbody>
@@ -74,13 +66,13 @@
                   <tr><td>Void Linux</td><td><code>.xbps</code></td><td>converted from built Arch packages with <code>pkg2xbps.sh</code></td></tr>
                 </tbody>
               </table>
-              <p>the conversion scripts read names, versions, licenses, dependencies, and file lists from the finished Arch packages, so every distribution gets the same build without duplicate PKGBUILDs, spec files, or templates that would otherwise drift apart</p>
+              <p>the conversion scripts read names, versions, licenses, dependencies, and file lists from the finished Arch packages, so every distribution gets the same build without duplicate PKGBUILDs, spec files, or templates</p>
             </section>
 
             <section id="snapshots">
               <h2>snapshots and pages</h2>
               <p>CI builds packages every Sunday at 12:00 UTC, on pushes, and on manual workflow dispatches, then publishes each successful run as a release tagged <code>repo-YYYYMMDD-HHMMSS</code> with a complete snapshot of Arch, Fedora, and Void packages</p>
-. GitHub Pages serves the newest three snapshots, merging their packages to regenerate pacman, dnf, and xbps metadata, which keeps up to three versions of each program available for rollback while older releases are pruned only after a successful deployment</p>
+              <p>GitHub Pages serves the newest three snapshots, merging their packages to regenerate pacman, dnf, and xbps metadata, which keeps up to three versions of each program available for rollback while older releases are pruned only after a successful deployment</p>
             </section>
 
             <section id="packages">
